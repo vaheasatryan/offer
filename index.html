@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Important Question 👀</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- FLOATING EMOJIS BACKGROUND -->
+  <div class="emoji-rain" id="emoji-rain"></div>
+
+  <!-- ══ PAGE 1: LANDING ══ -->
+  <div class="screen active" id="screen-landing">
+    <div class="landing-inner">
+      <div class="badge">🔒 classified message</div>
+      <h1 class="hero-title">
+        <span class="line1">hey,</span>
+        <span class="line2 name-slot">The most beautiful person in the world</span>
+      </h1>
+      <p class="hero-sub">i have a very serious,<br>extremely important,<br>mildly terrifying question for you.</p>
+      <button class="cta-btn" onclick="goTo('screen-question')">
+        <span>okay fine, what is it</span>
+        <span class="btn-arrow">→</span>
+      </button>
+      <p class="fine">(don't panic. probably.)</p>
+    </div>
+  </div>
+
+  <!-- ══ PAGE 2: THE QUESTION ══ -->
+  <div class="screen" id="screen-question">
+    <div class="question-inner">
+      <p class="q-eyebrow">the question is:</p>
+      <h2 class="q-title">will you go on a<br><em>date</em> with me?</h2>
+      <p class="q-sub">(i've been practising this for 3 days. be nice.)</p>
+
+      <div class="btn-group">
+        <button class="btn-yes" id="yes-btn" onclick="goTo('screen-planner')">
+          YES 🥹
+        </button>
+      </div>
+
+      <p class="no-taunt" id="no-taunt"></p>
+    </div>
+  </div>
+
+  <!-- ══ PAGE 3: DATE PLANNER ══ -->
+  <div class="screen" id="screen-planner">
+    <div class="planner-inner">
+
+      <div class="planner-header">
+        <div class="celebrate-emoji">🎉</div>
+        <h2>I KNEW IT!!</h2>
+        <p>okay okay okay. let's plan this properly.</p>
+      </div>
+
+      <form class="planner-form" onsubmit="submitPlan(event)">
+
+        <!-- DAY PICKER -->
+        <div class="form-section">
+          <label class="form-label" for="date-input">📅 pick a date</label>
+          <input type="date" id="date-input" class="date-input" onchange="selections.day = formatDate(this.value)" />
+        </div>
+
+        <!-- TIME PICKER -->
+        <div class="form-section">
+          <label class="form-label" for="time-select">🕐 pick a time</label>
+          <select id="time-select" class="select-input" onchange="selections.time = this.value">
+            <option value="" disabled selected>choose a time...</option>
+            <optgroup label="☀️ afternoon">
+              <option>12:00 PM</option>
+              <option>12:30 PM</option>
+              <option>1:00 PM</option>
+              <option>1:30 PM</option>
+              <option>2:00 PM</option>
+              <option>2:30 PM</option>
+              <option>3:00 PM</option>
+              <option>3:30 PM</option>
+              <option>4:00 PM</option>
+              <option>4:30 PM</option>
+            </optgroup>
+            <optgroup label="🌆 evening">
+              <option>5:00 PM</option>
+              <option>5:30 PM</option>
+              <option>6:00 PM</option>
+              <option>6:30 PM</option>
+              <option>7:00 PM</option>
+              <option>7:30 PM</option>
+              <option>8:00 PM</option>
+              <option>8:30 PM</option>
+            </optgroup>
+            <optgroup label="🌙 night">
+              <option>9:00 PM</option>
+              <option>9:30 PM</option>
+              <option>10:00 PM</option>
+            </optgroup>
+          </select>
+        </div>
+
+        <!-- VIBE PICKER -->
+        <div class="form-section">
+          <label class="form-label">✨ what's the vibe?</label>
+          <div class="chip-group" id="vibe-group">
+            <button type="button" class="chip" onclick="selectChip(this, 'vibe')">🍝 dinner</button>
+            <button type="button" class="chip" onclick="selectChip(this, 'vibe')">🎬 cinema</button>
+            <button type="button" class="chip" onclick="selectChip(this, 'vibe')">🚶 walk</button>
+            <button type="button" class="chip" onclick="selectChip(this, 'vibe')">☕ coffee</button>
+            <button type="button" class="chip" onclick="selectChip(this, 'vibe')">🎳 bowling</button>
+            <button type="button" class="chip" onclick="selectChip(this, 'vibe')">😈 surprise me</button>
+          </div>
+        </div>
+
+        <!-- FOOD PREFERENCE -->
+        <div class="form-section">
+          <label class="form-label">🍕 any food preferences?</label>
+          <div class="chip-group" id="food-group">
+            <button type="button" class="chip" onclick="selectChip(this, 'food')">anything goes</button>
+            <button type="button" class="chip" onclick="selectChip(this, 'food')">italian 🤌</button>
+            <button type="button" class="chip" onclick="selectChip(this, 'food')">asian 🥢</button>
+            <button type="button" class="chip" onclick="selectChip(this, 'food')">burgers 🍔</button>
+            <button type="button" class="chip" onclick="selectChip(this, 'food')">vegetarian 🌱</button>
+          </div>
+        </div>
+
+        <!-- SPECIAL REQUESTS -->
+        <div class="form-section">
+          <label class="form-label">📝 special requests? demands? complaints?</label>
+          <textarea class="text-input" placeholder="be specific. i will try my best." rows="3" id="special-req"></textarea>
+        </div>
+
+        <button type="submit" class="submit-btn">lock it in 🔐</button>
+      </form>
+
+    </div>
+  </div>
+
+  <!-- ══ PAGE 4: CONFIRMED ══ -->
+  <div class="screen" id="screen-confirmed">
+    <div class="confirmed-inner">
+      <div class="big-emoji" id="confirmed-emoji">🫡</div>
+      <h2 id="confirmed-title">mission accepted.</h2>
+      <p id="confirmed-body">i'm writing this down somewhere very official.</p>
+      <div class="summary-card" id="summary-card"></div>
+      <p class="confirmed-sub">see you soon 💛</p>
+    </div>
+  </div>
+
+  <!-- NO BUTTON — lives at body level so fixed positioning works correctly -->
+  <button class="btn-no" id="no-btn" onmouseover="escapeBtn()" onclick="escapeBtn()">no 🙃</button>
+
+  <!-- CONFETTI -->
+  <div class="confetti-layer" id="confetti-layer"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+  <script>emailjs.init('Ncu0Vf6AbGD9McHJt');</script>
+  <script src="script.js"></script>
+</body>
+</html>
